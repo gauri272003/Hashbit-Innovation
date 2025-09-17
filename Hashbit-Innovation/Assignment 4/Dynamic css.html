@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Styler</title>
+  <style>
+    #text-container {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin: 5px;
+      padding: 5px 10px;
+    }
+
+    #css-props {
+      margin-top: 20px;
+      background-color: #f5f5f5;
+      padding: 10px;
+      border: 1px solid #ddd;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Customize Your Text</h2>
+
+  <label for="colorbox">Text Color:</label>
+  <input type="color" id="colorbox">
+  <button id="colorchange">Apply Color</button>
+
+  <label for="fontsize">Font Size (px):</label>
+  <input type="number" id="fontsize" min="10" max="100" value="16">
+
+  <label for="list">Font Family:</label>
+  <select id="list">
+    <option value="Arial">Arial</option>
+    <option value="Georgia">Georgia</option>
+    <option value="Courier New">Courier New</option>
+    <option value="Verdana">Verdana</option>
+  </select>
+
+  <div>
+    <button id="bold">Bold</button>
+    <button id="italic">Italic</button>
+    <button id="underline">Underline</button>
+    <button id="getstyle">Get Current Styles</button>
+  </div>
+
+  <div id="text-container">This is some editable text.</div>
+
+  <div id="css-props"></div>
+
+  <script>
+    const text = document.getElementById("text-container");
+    const colorInput = document.getElementById("colorbox");
+    const fontSizeInput = document.getElementById("fontsize");
+    const fontSelect = document.getElementById("list");
+    const cssPropsDisplay = document.getElementById("css-props");
+
+    let isBold = false;
+    let isItalic = false;
+    let isUnderline = false;
+
+    document.getElementById("colorchange").onclick = () => {
+      text.style.color = colorInput.value;
+    };
+
+    fontSizeInput.oninput = () => {
+      text.style.fontSize = fontSizeInput.value + "px";
+    };
+
+    document.getElementById("italic").onclick = () => {
+      isItalic = !isItalic;
+      text.style.fontStyle = isItalic ? "italic" : "normal";
+    };
+
+    document.getElementById("underline").onclick = () => {
+      isUnderline = !isUnderline;
+      text.style.textDecoration = isUnderline ? "underline" : "none";
+    };
+
+    document.getElementById("bold").onclick = () => {
+      isBold = !isBold;
+      text.style.fontWeight = isBold ? "bold" : "normal";
+    };
+
+    fontSelect.onchange = () => {
+      text.style.fontFamily = fontSelect.value;
+    };
+
+    document.getElementById("getstyle").onclick = () => {
+      const style = window.getComputedStyle(text);
+      const cssProps = `
+color: ${style.color};
+font-size: ${style.fontSize};
+font-family: ${style.fontFamily};
+font-style: ${style.fontStyle};
+text-decoration: ${style.textDecorationLine};
+font-weight: ${style.fontWeight};
+      `;
+      cssPropsDisplay.textContent = cssProps.trim();
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toggle Visibility</title>
+</head>
+<body>
+  <h1>I am a headline made with HTML</h1> <br>
+  <p id="useless-paragraph">This is my paragraph.</p><br>
+  <button onclick="toggleVisibility()" id="toggleBtn">Hide Paragraph</button>
+
+  <script>
+    function toggleVisibility() {
+      const para = document.getElementById("useless-paragraph");
+      const btn = document.getElementById("toggleBtn");
+      const style = window.getComputedStyle(para);
+
+      if (style.display === "none") {
+        para.style.display = "block";
+        btn.textContent = "Hide Paragraph";
+      } else {
+        para.style.display = "none";
+        btn.textContent = "Show Paragraph";
+      }
+    }
+  </script>
+
+</body>
+</html>
